@@ -1,0 +1,68 @@
+
+======================================================================
+BAGIAN A - 4 DOKUMEN PENDEK (cocokkan dengan perhitungan_manual.md)
+======================================================================
+   D0: ['sistem', 'informasi', 'akademik', 'berbasis', 'web']
+   D1: ['sistem', 'informasi', 'akademik', 'berbasis', 'android']
+   D2: ['web', 'berbasis', 'akademik', 'informasi', 'sistem']
+   D3: ['aplikasi', 'kasir', 'toko', 'berbasis', 'android']
+
+N = 4 dokumen
+   sistem     df = 3  idf = log10(4/3) = 0.124939
+   informasi  df = 3  idf = log10(4/3) = 0.124939
+   akademik   df = 3  idf = log10(4/3) = 0.124939
+   berbasis   df = 4  idf = log10(4/4) = 0.000000
+   web        df = 2  idf = log10(4/2) = 0.301030
+   android    df = 2  idf = log10(4/2) = 0.301030
+   aplikasi   df = 1  idf = log10(4/1) = 0.602060
+   kasir      df = 1  idf = log10(4/1) = 0.602060
+   toko       df = 1  idf = log10(4/1) = 0.602060
+
+Vektor TF-IDF:
+          sistem  informa  akademi  berbasi      web  android  aplikas    kasir     toko
+   D0   0.124939 0.124939 0.124939 0.000000 0.301030 0.000000 0.000000 0.000000 0.000000
+   D1   0.124939 0.124939 0.124939 0.000000 0.000000 0.301030 0.000000 0.000000 0.000000
+   D2   0.124939 0.124939 0.124939 0.000000 0.301030 0.000000 0.000000 0.000000 0.000000
+   D3   0.000000 0.000000 0.000000 0.000000 0.000000 0.301030 0.602060 0.602060 0.602060
+
+Panjang vektor:
+   |D0| = sqrt(0.137448) = 0.370740
+   |D1| = sqrt(0.137448) = 0.370740
+   |D2| = sqrt(0.137448) = 0.370740
+   |D3| = sqrt(1.178048) = 1.085379
+
+Kemiripan dokumen pembanding D0 dengan dokumen uji:
+   D0 . D1 = 0.046829;  cos = 0.046829 / (0.370740 x 0.370740) = 0.340704 = 34.07% (sedang), sudut = 70.08 derajat
+   D0 . D2 = 0.137448;  cos = 0.137448 / (0.370740 x 0.370740) = 1.000000 = 100.00% (tinggi), sudut = 0.00 derajat
+   D0 . D3 = 0.000000;  cos = 0.000000 / (0.370740 x 1.085379) = 0.000000 = 0.00% (rendah), sudut = 90.00 derajat
+
+======================================================================
+BAGIAN B - STUDI KASUS: 21 DOKUMEN SKRIPSI (DATA SIMULASI)
+======================================================================
+21 dokumen, kosakata 730 kata
+   S01 vs S17 (menyalin 90% kata): kemiripan 96.9% -> tinggi
+   S04 vs S18 (menyalin 70% kata): kemiripan 82.4% -> tinggi
+   S07 vs S19 (menyalin 50% kata): kemiripan 61.4% -> sedang
+   S10 vs S20 (menyalin 30% kata): kemiripan 37.5% -> sedang
+   S13 vs S21 (menyalin 15% kata): kemiripan 26.7% -> rendah
+   pasangan bukan jiplakan: rata-rata 1.1%, maksimum 19.1% (topik sama: rata-rata 6.6%)
+   menyalin   0% kata -> kemiripan rata-rata   5.8% (sd 3.1)
+   menyalin  10% kata -> kemiripan rata-rata  13.9% (sd 3.8)
+   menyalin  20% kata -> kemiripan rata-rata  21.5% (sd 4.8)
+   menyalin  30% kata -> kemiripan rata-rata  32.3% (sd 6.6)
+   menyalin  40% kata -> kemiripan rata-rata  46.0% (sd 7.3)
+   menyalin  50% kata -> kemiripan rata-rata  55.7% (sd 6.8)
+   menyalin  60% kata -> kemiripan rata-rata  67.5% (sd 6.6)
+   menyalin  70% kata -> kemiripan rata-rata  78.2% (sd 5.3)
+   menyalin  80% kata -> kemiripan rata-rata  88.1% (sd 4.3)
+   menyalin  90% kata -> kemiripan rata-rata  95.5% (sd 1.4)
+   menyalin 100% kata -> kemiripan rata-rata 100.0% (sd 0.0)
+   urutan kata diacak: VSM cosine = 100.0%, kecocokan bigram (urutan) = 5.0%
+   [grafik tersimpan] grafik/vek_01_contoh_manual.png
+   [grafik tersimpan] grafik/vek_02_matriks_kemiripan.png
+   [grafik tersimpan] grafik/vek_03_sebaran_kemiripan.png
+   [grafik tersimpan] grafik/vek_04_porsi_salinan_vs_kemiripan.png
+   [grafik tersimpan] grafik/vek_05_pengaruh_urutan_kata.png
+
+Kesimpulan: dengan mengubah dokumen menjadi vektor TF-IDF, kemiripan dokumen dapat diukur
+dari sudut antar vektor (cosine), sehingga penjiplakan terdeteksi walau urutan kata diubah.
